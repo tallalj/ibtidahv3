@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap');
+
+:root {
+  --white: #ffffff;
+  --snow: #fafafa;
+  --mist: #f5f5f5;
+  --silver: #e0e0e0;
+  --slate: #4b5563;
+  --charcoal: #374151;
+  --obsidian: #1a1a1a;
+  --black: #000000;
+  --font-display: 'Manrope', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-serif: 'Newsreader', serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+::selection { background: #c084fc; color: #fff; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: var(--font-display);
+  background: var(--white);
+  color: var(--obsidian);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Grain overlay ── */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* ── Dot grid ── */
+.dot-grid {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.5;
+}
+
+/* ── Custom cursor ── */
+.cursor {
+  position: fixed; width: 8px; height: 8px; background: var(--black);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor.hover { transform: scale(4); opacity: 0.5; }
+@media (max-width: 768px) { .cursor { display: none; } html { cursor: auto; } }
+
+/* ── Scroll progress ── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 2px; z-index: 200;
+  background: linear-gradient(90deg, #f472b6, #c084fc, #818cf8);
+  transform-origin: left; transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ── Living Orb ── */
+.orb-wrapper {
+  position: fixed; pointer-events: none; z-index: 2; overflow: hidden;
+  left: 0; top: 0; width: 0; height: 0;
+}
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  will-change: filter;
+}
+.orb-main {
+  width: 600px; height: 600px; opacity: 0; filter: blur(80px);
+  transition:
+    width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    height 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 1s ease, opacity 0.8s ease,
+    visibility 0s 0.8s, background 1.4s ease;
+}
+.orb-main.visible {
+  opacity: 1; visibility: visible;
+  transition:
+    width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    height 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 1s ease, opacity 0.8s ease,
+    visibility 0s 0s, background 1.4s ease;
+}
+@media (max-width: 768px) {
+  .orb-main { max-width: 300px !important; max-height: 300px !important; }
+}
+
+/* ── Sections shared ── */
+section { position: relative; z-index: 1; padding: 140px 60px; }
+.container { max-width: 1400px; margin: 0 auto; }
+.section-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-bottom: 80px; align-items: end;
+}
+.section-label {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--slate); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--slate); }
+.section-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(32px, 3.5vw, 48px); line-height: 1.12; letter-spacing: -0.8px;
+}
+.section-title em { font-family: var(--font-serif); font-weight: 300; font-style: italic; }
+.section-desc {
+  font-family: var(--font-display); font-size: 17px; font-weight: 400;
+  color: var(--slate); line-height: 1.7; max-width: 480px; align-self: end;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  padding: 18px 44px; background: var(--black); color: var(--white);
+  border: none; cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all 0.4s var(--ease); letter-spacing: 0.5px; text-transform: uppercase;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, #f472b6, #c084fc, #818cf8);
+  opacity: 0; transition: opacity 0.4s;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-secondary {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  padding: 18px 44px; background: transparent; color: var(--charcoal);
+  border: 1px solid rgba(0,0,0,0.12); cursor: pointer; text-decoration: none;
+  display: inline-block; transition: all 0.4s var(--ease);
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.btn-secondary:hover { border-color: var(--black); color: var(--black); transform: translateY(-2px); }
+
+/* ── Reveal animation ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: all 1s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+.reveal-delay-6 { transition-delay: 0.48s; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scrollSlide { 0% { left: -100%; } 50% { left: 100%; } 100% { left: 100%; } }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .section-header { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 768px) {
+  section { padding: 100px 24px; }
+}
